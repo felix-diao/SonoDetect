@@ -1,0 +1,25 @@
+{
+  "image_id": 2,
+  "file_name": "sample_0002.jpg",
+  "width": 512,
+  "height": 512,
+  "annotations": {
+    "fracture": {
+      "has_annotation": false,
+      "bbox": null,
+      "confidence": 0.0
+    },
+    "hemorrhage": {
+      "has_annotation": false,
+      "bbox": null,
+      "confidence": 0.0
+    }
+  },
+  "report": "超声检查显示骨皮质连续性良好，未见明显骨折线。周围软组织未见异常回声。建议结合临床症状综合判断。",
+  "metadata": {
+    "patient_id": "P0002",
+    "study_date": "2026-03-09",
+    "modality": "ultrasound",
+    "body_part": "extremity"
+  }
+}

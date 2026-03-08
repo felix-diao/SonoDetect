@@ -1,0 +1,74 @@
+# 使用真实骨折数据集的训练配置
+# 数据集: 骨折已标记 (LabelMe格式)
+
+model:
+  mode: "detection"
+  detection_head: "fpn_dual"
+  fpn_levels: [3, 4, 5]
+  use_multiscale: true
+  fusion_method: "attention"
+  lesion_types: ["fracture", "hemorrhage"]
+  freeze_llm: true
+  freeze_vision_encoder: false
+  train_detection_head_only: true
+  vision_encoder: "InternViT-300M"
+  llm: "Qwen2-7B"
+
+loss_weights:
+  lm_loss: 0.0  # 检测模式不计算语言损失
+  det_loss: 1.0
+  focal_loss:
+    enabled: true
+    fracture:
+      gamma: 2.5
+      alpha: 0.20
+    hemorrhage:
+      gamma: 2.0
+      alpha: 0.25
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 8
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  gradient_checkpointing: true
+  fp16: true
+
+data:
+  data_dir: "骨折已标记"  # 真实数据目录
+  use_real_data: true    # 使用真实数据
+  max_length: 2048
+  image_size: 512
+  num_frames: 1
+  train_ratio: 0.8
+  enhance: true          # 启用图像增强
+
+temporal:
+  enabled: false
+  num_frames: 1
+
+enhancement:
+  enabled: true
+  clahe:
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+  denoise:
+    method: "nlm"
+    h: 10
+
+lora:
+  enabled: true
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+
+logging:
+  output_dir: "results/real_data"
+  logging_steps: 50
+  save_steps: 500
+  eval_steps: 500
+
+checkpoint:
+  save_path: "checkpoints/real_data_best.pt"

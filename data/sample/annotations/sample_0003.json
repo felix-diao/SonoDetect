@@ -1,0 +1,30 @@
+{
+  "image_id": 3,
+  "file_name": "sample_0003.jpg",
+  "width": 512,
+  "height": 512,
+  "annotations": {
+    "fracture": {
+      "has_annotation": true,
+      "bbox": [
+        245,
+        150,
+        255,
+        250
+      ],
+      "confidence": 1.0
+    },
+    "hemorrhage": {
+      "has_annotation": false,
+      "bbox": null,
+      "confidence": 0.0
+    }
+  },
+  "report": "超声检查显示骨皮质连续性中断，可见骨折线影。周围软组织未见明显异常。建议进一步X线检查确诊。",
+  "metadata": {
+    "patient_id": "P0003",
+    "study_date": "2026-03-09",
+    "modality": "ultrasound",
+    "body_part": "extremity"
+  }
+}

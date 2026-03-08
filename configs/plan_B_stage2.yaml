@@ -1,0 +1,80 @@
+# 方案B阶段二：解冻LLM，联合微调
+# 目的：在检测头预热后进行全面联合训练
+
+model:
+  mode: "detection"
+  detection_head: "fpn_dual"
+  fpn_levels: [3, 4, 5]
+  use_multiscale: true
+  fusion_method: "attention"
+  lesion_types: ["fracture", "hemorrhage"]
+  freeze_llm: false  # 解冻，全面联合微调
+  freeze_vision_encoder: false
+  vision_encoder: "InternViT-300M"
+  llm: "Qwen2-7B"
+
+loss_weights:
+  lm_loss: 1.0
+  det_loss: 0.5
+  focal_loss:
+    enabled: true
+    fracture:
+      gamma: 2.5
+      alpha: 0.20
+    hemorrhage:
+      gamma: 2.0
+      alpha: 0.25
+
+training:
+  num_train_epochs: 2
+  per_device_train_batch_size: 4
+  learning_rate: 1.0e-6  # 必须极低！避免LLM覆盖检测头学习到的特征
+  warmup_ratio: 0.03
+  weight_decay: 0.01
+  gradient_checkpointing: true
+  fp16: true
+
+data:
+  max_length: 2048
+  image_size: 512
+  num_frames: 5
+
+temporal:
+  enabled: true
+  num_frames: 5
+  use_optical_flow: true
+  aggregation_method: "attention"
+
+enhancement:
+  enabled: true
+  clahe:
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+  denoise:
+    method: "nlm"
+    h: 10
+  sharpen:
+    enabled: true
+    sigma: 2.0
+
+lora:
+  enabled: true
+  r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+
+logging:
+  output_dir: "results/plan_B_stage2"
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 500
+
+checkpoint:
+  save_path: "checkpoints/stage2_best.pt"
+  resume_from: "checkpoints/stage1_best.pt"
+
+hardware:
+  num_gpus: 1
+  gpu_ids: [0]
+  distributed: false

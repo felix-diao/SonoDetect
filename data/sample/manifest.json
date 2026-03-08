@@ -1,0 +1,36 @@
+{
+  "dataset_name": "Ultrasound Fracture Detection Sample Dataset",
+  "version": "1.0.0",
+  "num_samples": 5,
+  "classes": [
+    "fracture",
+    "hemorrhage"
+  ],
+  "image_size": [
+    512,
+    512
+  ],
+  "created_at": "2026-03-09T01:01:40.881268",
+  "samples": [
+    {
+      "image": "images/sample_0000.jpg",
+      "annotation": "annotations/sample_0000.json"
+    },
+    {
+      "image": "images/sample_0001.jpg",
+      "annotation": "annotations/sample_0001.json"
+    },
+    {
+      "image": "images/sample_0002.jpg",
+      "annotation": "annotations/sample_0002.json"
+    },
+    {
+      "image": "images/sample_0003.jpg",
+      "annotation": "annotations/sample_0003.json"
+    },
+    {
+      "image": "images/sample_0004.jpg",
+      "annotation": "annotations/sample_0004.json"
+    }
+  ]
+}
